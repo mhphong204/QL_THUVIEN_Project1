@@ -1,0 +1,382 @@
+/* --------------------
+   1. CSS Variables & Reset
+   -------------------- */
+:root {
+    --primary-color: #ff5722; /* Màu cam/đỏ nóng, bắt mắt hơn cho BookStore */
+    --secondary-color: #4CAF50; /* Màu xanh lá cho giá/giảm giá */
+    --text-color: #212121;
+    --light-bg: #f5f7fa;
+    --card-shadow: 0 6px 20px rgba(0, 0, 0, 0.1); /* Shadow sắc nét hơn */
+    --border-radius: 10px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--light-bg);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+}
+
+/* --------------------
+   2. Header & Navigation (Phức tạp hơn)
+   -------------------- */
+.main-header {
+    display: flex;
+    flex-wrap: wrap; /* Cho phép wrap trên mobile */
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.logo {
+    font-size: 2em;
+    font-weight: 800;
+    color: var(--primary-color);
+}
+
+.main-nav a {
+    margin-left: 25px;
+    font-weight: 600;
+    font-size: 0.95em;
+    padding-bottom: 5px;
+    border-bottom: 3px solid transparent;
+    transition: color 0.3s, border-bottom-color 0.3s;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+}
+
+/* Search Bar & Action Icons */
+.search-and-action {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.search-bar {
+    display: flex;
+    width: 350px;
+    border: 2px solid #ffab91; /* Border màu nhẹ hơn */
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    background-color: #fff3e0;
+}
+
+.search-bar input {
+    flex-grow: 1;
+    padding: 10px 15px;
+    border: none;
+    font-size: 1em;
+    background: transparent;
+    outline: none;
+}
+
+.search-bar button {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.search-bar button:hover {
+    background-color: #e64a19;
+}
+
+.action-icons button {
+    background: none;
+    border: none;
+    font-size: 1.5em;
+    cursor: pointer;
+    color: var(--primary-color);
+    padding: 5px;
+    transition: transform 0.2s;
+}
+
+.action-icons button:hover {
+    transform: scale(1.1);
+}
+
+/* --------------------
+   3. Main Content Layout (Flexbox)
+   -------------------- */
+.main-content-wrapper {
+    display: flex;
+    max-width: 1400px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* --------------------
+   4. Sidebar (Thanh bên)
+   -------------------- */
+.sidebar {
+    width: 280px; /* Chiều rộng lớn hơn 250px */
+    padding: 25px;
+    margin-right: 35px;
+    background-color: #ffffff;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    align-self: flex-start;
+}
+
+.sidebar h2, .sidebar h3 {
+    color: var(--text-color);
+    font-size: 1.3em;
+    margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.category-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 25px;
+}
+
+.category-list li a {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 15px;
+    margin-bottom: 5px;
+    color: #616161;
+    transition: all 0.2s;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.category-list li a:hover,
+.category-list li a.active {
+    color: white;
+    background-color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* --------------------
+   5. Book List & Cards (Grid)
+   -------------------- */
+.book-section {
+    flex-grow: 1;
+}
+
+.section-title {
+    font-size: 2.5em;
+    font-weight: 800;
+    color: var(--text-color);
+    margin-bottom: 30px;
+    text-align: left;
+    border-left: 6px solid var(--primary-color);
+    padding-left: 20px;
+    line-height: 1.2;
+}
+
+.book-list {
+    display: grid;
+    /* 4 cột trên desktop, min width 280px */
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.book-card {
+    background-color: #ffffff;
+    border-radius: var(--border-radius);
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.book-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+.book-cover {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-bottom: 1px solid #eee;
+}
+
+.book-details {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Để nút "Thêm vào Giỏ" luôn ở cuối */
+}
+
+.book-category {
+    font-size: 0.85em;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.book-title {
+    font-size: 1.5em;
+    margin: 5px 0 10px 0;
+    color: var(--text-color);
+    line-height: 1.2;
+    min-height: 3em; /* Đảm bảo chiều cao tiêu đề nhất quán */
+}
+
+.book-author {
+    font-size: 0.9em;
+    color: #757575;
+    margin-bottom: 12px;
+}
+
+.rating {
+    color: #ffb300; /* Màu vàng cam cho sao */
+    font-size: 1em;
+    margin-bottom: 15px;
+}
+
+.price-container {
+    margin: 10px 0 20px 0;
+    margin-top: auto; /* Đẩy giá xuống phía dưới trước nút */
+}
+
+.current-price {
+    font-size: 1.8em;
+    font-weight: 800;
+    color: var(--secondary-color);
+    margin-right: 15px;
+}
+
+.old-price {
+    font-size: 1.1em;
+    color: #9e9e9e;
+    text-decoration: line-through;
+}
+
+/* Nút Thêm vào Giỏ */
+.add-to-cart-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: 700;
+    transition: background-color 0.3s, transform 0.1s;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.add-to-cart-btn:hover {
+    background-color: #e64a19;
+}
+
+.add-to-cart-btn:active {
+    transform: scale(0.98);
+}
+
+/* --------------------
+   6. Responsive Design
+   -------------------- */
+@media (max-width: 1024px) {
+    .main-header {
+        padding: 15px 20px;
+    }
+
+    .logo-container {
+        gap: 20px;
+    }
+    
+    .search-bar {
+        width: 250px;
+    }
+
+    .main-content-wrapper {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 20px;
+        padding: 20px;
+    }
+    
+    .book-list {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); /* 3 cột trên tablet */
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px;
+    }
+
+    .logo-container {
+        width: 100%;
+        justify-content: space-between;
+        margin-bottom: 10px;
+    }
+    
+    .main-nav {
+        display: none; /* Ẩn Top Nav trên mobile, có thể dùng drawer menu */
+    }
+
+    .search-and-action {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .search-bar {
+        width: calc(100% - 80px); /* Để lại chỗ cho action-icons */
+    }
+    
+    .book-list {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); /* 2 cột trên điện thoại lớn */
+    }
+}
+
+@media (max-width: 480px) {
+    .section-title {
+        font-size: 2em;
+    }
+
+    .book-list {
+        grid-template-columns: 1fr; /* 1 cột trên điện thoại nhỏ */
+    }
+
+    .book-title {
+        font-size: 1.3em;
+    }
+}

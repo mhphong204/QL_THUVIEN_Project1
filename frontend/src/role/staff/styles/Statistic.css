@@ -1,0 +1,199 @@
+/* --------------------
+   1. CSS Variables & Reset
+   -------------------- */
+:root {
+    --primary-color: #1a73e8; /* Xanh dương */
+    --success-color: #00c853; /* Xanh lá (Tăng) */
+    --danger-color: #f44336; /* Đỏ (Giảm) */
+    --text-color: #333333;
+    --light-bg: #f4f7f9;
+    --card-bg: #ffffff;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--light-bg);
+    color: var(--text-color);
+}
+
+/* --------------------
+   2. Header & Layout
+   -------------------- */
+.dashboard-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 3px solid var(--primary-color);
+    padding-bottom: 15px;
+}
+
+.dashboard-header h1 {
+    font-size: 2.5em;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.date-selector select {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+    outline: none;
+}
+
+/* --------------------
+   3. Metrics Grid (4 cột)
+   -------------------- */
+.metrics-grid {
+    display: grid;
+    /* 4 cột bằng nhau, có thể tự động co giãn */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.metric-card {
+    background-color: var(--card-bg);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s;
+    border-left: 5px solid; /* Dùng để tạo điểm nhấn màu */
+}
+
+.metric-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Màu border theo loại chỉ số */
+.revenue { border-left-color: #ff9800; /* Cam */ }
+.sales { border-left-color: var(--primary-color); }
+.orders { border-left-color: #03a9f4; /* Xanh nhạt */ }
+.visitors { border-left-color: #4caf50; /* Xanh lá cây */ }
+
+.card-title {
+    font-size: 1em;
+    color: #6c757d;
+    margin: 0 0 5px 0;
+    text-transform: uppercase;
+}
+
+.card-value {
+    font-size: 2.2em;
+    font-weight: 700;
+    margin: 0 0 10px 0;
+    color: var(--text-color);
+}
+
+.card-trend {
+    font-size: 0.9em;
+    font-weight: 600;
+}
+
+.card-trend.up {
+    color: var(--success-color);
+}
+
+.card-trend.down {
+    color: var(--danger-color);
+}
+
+/* --------------------
+   4. Charts Grid (Bố cục 3 phần)
+   -------------------- */
+.charts-grid {
+    display: grid;
+    /* 1 phần lớn (Doanh thu) và 2 phần nhỏ (Sách, Thể loại) */
+    grid-template-columns: 2fr 1fr 1fr; 
+    gap: 25px;
+}
+
+.chart-card {
+    background-color: var(--card-bg);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+
+.chart-card .card-title {
+    font-size: 1.3em;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+}
+
+/* Placeholder cho biểu đồ */
+.chart-placeholder {
+    height: 300px;
+    background-color: #f0f4f7;
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #999;
+    font-style: italic;
+}
+
+/* Bảng Top List */
+.top-list {
+    list-style: none;
+    padding: 0;
+}
+
+.top-list li {
+    padding: 10px 0;
+    border-bottom: 1px dashed #eee;
+    font-size: 1em;
+}
+
+.top-list li:first-child {
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.top-list li:last-child {
+    border-bottom: none;
+}
+
+/* --------------------
+   5. Responsive Design
+   -------------------- */
+@media (max-width: 1200px) {
+    .charts-grid {
+        /* Trên màn hình nhỏ hơn, Biểu đồ lớn chiếm 2 hàng, 2 biểu đồ nhỏ nằm dưới */
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .dashboard-header h1 {
+        font-size: 2em;
+    }
+    
+    .metrics-grid {
+        /* Trên mobile, 2 cột */
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+}

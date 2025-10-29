@@ -1,0 +1,312 @@
+/* --------------------
+   1. CSS Variables & Reset
+   -------------------- */
+:root {
+    --primary-color: #1a73e8; /* Màu xanh dương chủ đạo */
+    --secondary-color: #00c853; /* Màu xanh lá cho nút/giá */
+    --text-color: #333333;
+    --light-bg: #f5f7fa;
+    --card-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--light-bg);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+}
+
+/* --------------------
+   2. Header & Navigation
+   -------------------- */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.logo {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.search-bar {
+    display: flex;
+    width: 400px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.search-bar input {
+    flex-grow: 1;
+    padding: 10px 15px;
+    border: none;
+    font-size: 1em;
+    outline: none;
+}
+
+.search-bar button {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.search-bar button:hover {
+    background-color: #155bb5;
+}
+
+.main-nav a {
+    margin-left: 20px;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.main-nav a:hover {
+    color: #f50057; /* Màu nhấn khi hover */
+}
+
+/* --------------------
+   3. Main Content Layout (Flexbox)
+   -------------------- */
+.main-content-wrapper {
+    display: flex;
+    max-width: 1400px;
+    margin: 25px auto;
+    padding: 0 20px;
+}
+
+/* --------------------
+   4. Sidebar (Thanh bên)
+   -------------------- */
+.sidebar {
+    width: 250px;
+    padding: 20px;
+    margin-right: 30px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    align-self: flex-start; /* Giữ sidebar ở trên cùng */
+}
+
+.sidebar h2 {
+    color: var(--text-color);
+    font-size: 1.5em;
+    margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #eee;
+}
+
+.category-list {
+    list-style: none;
+    padding: 0;
+}
+
+.category-list li a {
+    display: block;
+    padding: 8px 0;
+    color: #666;
+    transition: color 0.2s, background-color 0.2s;
+    border-radius: 4px;
+    font-weight: 400;
+}
+
+.category-list li a:hover,
+.category-list li a.active {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* --------------------
+   5. Book List & Cards (Grid)
+   -------------------- */
+.book-section {
+    flex-grow: 1;
+}
+
+.section-title {
+    font-size: 2.2em;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 25px;
+    text-align: left;
+    border-left: 5px solid var(--primary-color);
+    padding-left: 15px;
+}
+
+.book-list {
+    display: grid;
+    /* 4 cột trên desktop, min width 280px */
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.book-card {
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Hiệu ứng tương tác mạnh hơn */
+.book-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.book-cover {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-bottom: 1px solid #eee;
+}
+
+.book-details {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.book-category {
+    font-size: 0.8em;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.book-title {
+    font-size: 1.4em;
+    margin: 5px 0;
+    color: var(--text-color);
+    line-height: 1.3;
+}
+
+.book-author {
+    font-size: 0.9em;
+    color: #6c757d;
+    margin-bottom: 10px;
+}
+
+.rating {
+    color: #ffc107; /* Màu vàng sao */
+    font-size: 0.9em;
+    margin-bottom: 10px;
+}
+
+.price-container {
+    margin: 10px 0 15px 0;
+}
+
+.current-price {
+    font-size: 1.6em;
+    font-weight: 700;
+    color: var(--secondary-color);
+    margin-right: 10px;
+}
+
+.old-price {
+    font-size: 1em;
+    color: #999;
+    text-decoration: line-through;
+}
+
+/* Nút Thêm vào Giỏ */
+.add-to-cart-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.1s;
+    text-transform: uppercase;
+}
+
+.add-to-cart-btn:hover {
+    background-color: #155bb5;
+}
+
+.add-to-cart-btn:active {
+    transform: scale(0.98);
+}
+
+/* --------------------
+   6. Responsive Design
+   -------------------- */
+@media (max-width: 1024px) {
+    .main-header {
+        padding: 15px 20px;
+    }
+    
+    .search-bar {
+        width: 300px;
+    }
+
+    .main-content-wrapper {
+        flex-direction: column; /* Chuyển sang bố cục cột */
+    }
+
+    .sidebar {
+        width: 100%; /* Sidebar chiếm toàn bộ chiều rộng */
+        margin-right: 0;
+        margin-bottom: 20px;
+    }
+    
+    .book-list {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); /* 3 cột trên tablet */
+    }
+}
+
+@media (max-width: 768px) {
+    .main-header {
+        flex-wrap: wrap; /* Cho phép các phần tử Header xuống dòng */
+        gap: 10px;
+    }
+
+    .logo {
+        flex-basis: 100%; /* Logo chiếm 1 hàng riêng */
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    .search-bar {
+        width: 100%;
+        order: 3; /* Đặt thanh tìm kiếm xuống cuối */
+    }
+    
+    .main-nav {
+        order: 2;
+    }
+
+    .book-list {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); /* 2 cột trên điện thoại lớn */
+    }
+}
+
+@media (max-width: 480px) {
+    .book-list {
+        grid-template-columns: 1fr; /* 1 cột trên điện thoại nhỏ */
+    }
+}

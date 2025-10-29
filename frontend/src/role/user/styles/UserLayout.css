@@ -1,0 +1,248 @@
+/* ==================================== */
+/* === PHẦN HEADER (components/Header.jsx) === */
+/* ==================================== */
+.header {
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    max-width: 1200px; /* Giới hạn chiều rộng nếu cần */
+    margin: 0 auto;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+}
+
+.logo-highlight {
+    color: #4CAF50; /* Màu xanh lá cây */
+}
+
+.nav-menu a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+    padding: 5px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.search-box {
+    display: flex;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    overflow: hidden;
+    width: 250px;
+}
+
+.search-box input {
+    border: none;
+    padding: 8px 10px;
+    outline: none;
+    flex-grow: 1;
+}
+
+.search-box button {
+    background-color: #007bff; /* Màu xanh dương */
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.header-info-banner {
+    background-color: #e6ffe6; /* Nền xanh lá nhạt */
+    color: #387038;
+    padding: 10px 20px;
+    text-align: center;
+    font-size: 13px;
+    border-bottom: 3px solid #4CAF50; /* Đường kẻ xanh dưới banner */
+}
+
+/* ==================================== */
+/* === PHẦN MAIN CONTENT (components/MainContent.jsx) === */
+/* ==================================== */
+.main-layout {
+    display: flex;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+.content-area {
+    flex: 3; /* Chiếm phần lớn diện tích */
+    min-width: 0;
+}
+
+/* --- Banner Giảm Giá --- */
+.discount-banners {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.banner {
+    padding: 15px;
+    border-radius: 5px;
+    flex: 1;
+    min-height: 150px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* Banner Free Ship */
+.free-ship-banner {
+    background-color: #3498db; /* Màu xanh dương */
+    color: white;
+    font-weight: bold;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.free-ship-banner p:first-child {
+    font-size: 18px;
+}
+
+.free-ship-tag {
+    background-color: #e74c3c; /* Màu đỏ */
+    padding: 4px 12px;
+    border-radius: 3px;
+    font-weight: bold;
+    font-size: 20px;
+    margin: 5px 0;
+}
+
+/* Banner Giảm Giá Có Hạn */
+.limit-discount-banner {
+    background-color: white;
+    border: 3px solid #ff4d4f; /* Màu đỏ */
+    position: relative;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+.discount-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.stock { 
+    color: #f39c12; /* Màu cam */ 
+    font-weight: bold; 
+    font-size: 13px; 
+}
+
+.discount-tag { 
+    background-color: #ff4d4f; /* Màu đỏ */ 
+    color: white; 
+    padding: 2px 5px; 
+    border-radius: 3px; 
+    font-weight: bold; 
+    font-size: 12px; 
+}
+
+.discount-value {
+    font-size: 32px;
+    color: #ff4d4f;
+    font-weight: bold;
+    margin: 5px 0 10px 0;
+}
+
+.save-button {
+    background-color: #4CAF50; /* Màu xanh lá cây */
+    color: white;
+    border: none;
+    padding: 5px 15px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-weight: bold;
+    float: right;
+    align-self: flex-end; /* Đẩy nút xuống dưới cùng bên phải */
+}
+
+.order-details {
+    font-size: 13px;
+    color: #777;
+    margin-top: 10px;
+}
+
+.conditions {
+    font-size: 12px;
+    color: #555;
+    margin-top: 5px;
+}
+
+.conditions a {
+    color: #3498db;
+    text-decoration: none;
+}
+
+/* --- Phần Sách --- */
+.book-section {
+    background-color: white;
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.section-header {
+    background-color: #3498db; /* Màu xanh dương */
+    color: white;
+    padding: 10px 15px;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.book-list {
+    display: flex;
+    gap: 20px;
+    padding: 15px;
+    overflow-x: auto; /* Cho phép cuộn ngang nếu nhiều sách */
+    background-color: white;
+}
+
+.book-card {
+    border-radius: 5px;
+    text-align: center;
+    width: 150px; /* Chiều rộng cố định cho mỗi thẻ sách */
+    flex-shrink: 0; /* Quan trọng: Ngăn không cho thẻ sách bị co lại */
+}
+
+.book-card img {
+    width: 100%;
+    height: auto;
+    max-height: 200px;
+    object-fit: contain;
+    border: 1px solid #eee;
+    margin-bottom: 5px;
+}
+
+.book-title {
+    font-size: 13px;
+    color: #333;
+    margin: 5px 0 0 0;
+    line-height: 1.4;
+    min-height: 40px; /* Giúp các thẻ sách có chiều cao đồng đều hơn */
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* Giới hạn 2 dòng */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}

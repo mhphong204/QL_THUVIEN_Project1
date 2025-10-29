@@ -1,0 +1,159 @@
+/* Container chính */
+.add-book-container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 30px;
+  background-color: #f8f9fa;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Tiêu đề */
+.add-book-title {
+  color: #007bff;
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 2em;
+}
+
+/* Đường phân cách */
+.divider {
+  border: 0;
+  height: 1px;
+  background-image: linear-gradient(to right, rgba(0, 0, 0, 0), #ccc, rgba(0, 0, 0, 0));
+  margin-bottom: 30px;
+}
+
+/* Layout dạng lưới 3 cột */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 300px; /* 2 cột input và 1 cột cho hình ảnh */
+  gap: 30px;
+}
+
+/* Nhóm input */
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #343a40;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  box-sizing: border-box; /* Đảm bảo padding không làm tăng chiều rộng tổng thể */
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+  outline: none;
+}
+
+/* Đánh dấu trường bắt buộc (optional) */
+.form-group.required label:after {
+  content: " *";
+  color: red;
+  font-weight: bold;
+}
+
+/* Phần xử lý tải hình ảnh */
+.image-upload-section {
+  padding: 15px;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  background-color: #ffffff;
+  height: fit-content;
+}
+
+/* Ẩn input type="file" mặc định */
+.file-input-hidden {
+  display: none;
+}
+
+/* Thiết kế nút "Chọn tệp" tùy chỉnh */
+.custom-file-upload {
+  display: block;
+  padding: 10px 15px;
+  cursor: pointer;
+  background-color: #28a745; /* Màu xanh lá cây */
+  color: white;
+  border-radius: 6px;
+  text-align: center;
+  transition: background-color 0.2s;
+  margin-top: 5px;
+  font-size: 0.95em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.custom-file-upload:hover {
+  background-color: #218838;
+}
+
+/* Hiển thị xem trước hình ảnh */
+.image-preview {
+  margin-top: 20px;
+  border: 2px dashed #adb5bd;
+  border-radius: 8px;
+  height: 200px; /* Chiều cao cố định cho vùng xem trước */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: #e9ecef;
+}
+
+.image-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Đảm bảo hình ảnh vừa vặn mà không bị cắt */
+  border-radius: 6px;
+}
+
+.image-preview p {
+  color: #6c757d;
+  font-style: italic;
+}
+
+/* Nút hành động */
+.form-actions {
+  text-align: right;
+  margin-top: 30px;
+}
+
+.form-actions button {
+  padding: 10px 20px;
+  margin-left: 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.form-actions button:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.btn-save {
+  background-color: #007bff; /* Màu xanh dương */
+  color: white;
+}
+
+.btn-back {
+  background-color: #6c757d; /* Màu xám */
+  color: white;
+}

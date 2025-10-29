@@ -1,0 +1,175 @@
+  :root {
+            --sidebar-width: 250px;
+            --header-height: 60px;
+            --dark-bg: #343a40; /* Màu nền header/menu tối */
+            --light-text: #adb5bd; /* Màu chữ nhạt */
+            --accent-color: #e83e8c; /* Màu nút "Upgrade to Pro" */
+            --white: #ffffff;
+            --main-bg: #f8f9fa; /* Màu nền tổng thể nhạt */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--main-bg);
+        }
+
+        /* -------------------- HEADER STYLES -------------------- */
+        .header {
+            position: fixed;
+            top: 0;
+            left: var(--sidebar-width); /* Để header bắt đầu sau sidebar */
+            right: 0;
+            height: var(--header-height);
+            background-color: var(--white);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: flex-end; /* Đẩy nội dung sang phải */
+            align-items: center;
+            padding: 0 20px;
+            z-index: 1000;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ced4da;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-right: 15px;
+        }
+
+        .search-box input {
+            border: none;
+            padding: 8px 10px;
+            outline: none;
+            font-size: 14px;
+            width: 150px;
+        }
+
+        .search-box button {
+            background-color: var(--white);
+            border: none;
+            padding: 8px 10px;
+            cursor: pointer;
+            color: #495057;
+            border-left: 1px solid #ced4da;
+        }
+        
+        .search-box button:hover {
+            background-color: #f1f1f1;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: var(--dark-bg); /* Màu nền giả lập avatar */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--white);
+            font-size: 14px;
+            margin-left: 10px;
+        }
+
+        /* -------------------- SIDEBAR STYLES -------------------- */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--sidebar-width);
+            height: 100%;
+            background-color: var(--dark-bg);
+            padding-top: 20px; /* Khoảng cách trên cùng */
+            color: var(--light-text);
+            z-index: 1001;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-logo {
+            padding: 0 20px 20px 20px;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--white);
+            text-transform: uppercase;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+            flex-grow: 1; /* Cho phép menu chiếm hết không gian còn lại */
+        }
+
+        .sidebar-menu-item a {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: var(--light-text);
+            text-decoration: none;
+            transition: background-color 0.2s, color 0.2s;
+            font-size: 15px;
+        }
+
+        .sidebar-menu-item a:hover,
+        .sidebar-menu-item.active a {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+        }
+
+        .sidebar-menu-item i {
+            margin-right: 10px;
+            width: 20px; /* Đảm bảo icon thẳng hàng */
+            text-align: center;
+        }
+
+        /* Nút Upgrade To Pro ở dưới cùng */
+        .upgrade-button-container {
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .upgrade-button {
+            width: 100%;
+            padding: 10px;
+            background-color: var(--accent-color);
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .upgrade-button:hover {
+            background-color: #d63384; /* Màu đậm hơn khi hover */
+        }
+
+        /* -------------------- MAIN CONTENT AREA (BỊ ẨN/KHÔNG CẦN THIẾT) -------------------- */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding-top: var(--header-height);
+            /* Nếu bạn muốn thấy một khoảng trống, hãy giữ lại phần này */
+            /* padding: 20px; */
+            /* height: 200vh; */
+        }
